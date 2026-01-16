@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState, useEffect } from 'react';
 
 const SettingsContext = createContext();
@@ -17,13 +18,15 @@ export const SettingsProvider = ({ children }) => {
     localStorage.setItem('app-settings', JSON.stringify({ theme, language }));
   }, [theme, language]);
 
+  const setThemeAction = (t) => setTheme(t);
+  const setLanguageAction = (l) => setLanguage(l);
   const resetSettings = () => {
     setTheme('light');
     setLanguage('en');
   };
 
   return (
-    <SettingsContext.Provider value={{ theme, setTheme, language, setLanguage, resetSettings }}>
+    <SettingsContext.Provider value={{ theme, setTheme: setThemeAction, language, setLanguage: setLanguageAction, resetSettings }}>
       <div className={`app-container ${theme}`}>
         {children}
       </div>
