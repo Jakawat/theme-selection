@@ -1,0 +1,42 @@
+.app-container {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.app-container.light {
+  background-color: #ffffff;
+  color: #213547;
+}
+
+.app-container.dark {
+  background-color: #242424;
+  color: #ffffff;
+}
+
+.content {
+  padding: 2rem;
+  text-align: center;
+}
+
+.panel, .card {
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 8px;
+}
+
+button {
+  margin: 0 5px;
+  cursor: pointer;
+}
+
+.reset-btn {
+  background-color: #ff4444;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+}
